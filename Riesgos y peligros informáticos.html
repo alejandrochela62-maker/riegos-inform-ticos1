@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Riesgos y peligros informáticos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0B0B0B;--surface:#161616;--line:#2c2c2c;--text:#F5F5F5;--muted:#A8A8A8;--red:#E10600;--red-text:#FF4A42;--on-red:#FFFFFF}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FFFFFF;--surface:#F3F3F3;--line:#DDDDDD;--text:#0B0B0B;--muted:#555555;--red-text:#C20500}}
+:root[data-theme="light"]{--bg:#FFFFFF;--surface:#F3F3F3;--line:#DDDDDD;--text:#0B0B0B;--muted:#555555;--red-text:#C20500}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px}
+.top b{letter-spacing:.1em;font-size:.85rem}.top b span{color:var(--red-text)}
+.bar{flex:1;max-width:320px;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.theme{background:none;border:1px solid var(--line);border-radius:20px;padding:4px 12px}
+header{padding:72px 20px 48px;text-align:center;max-width:860px;margin:0 auto}
+.tag{color:var(--red-text);font-weight:700;letter-spacing:.2em;font-size:.8rem}
+h1{font-family:"Space Grotesk",Arial,sans-serif;font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.05;margin:12px 0 16px}
+h1 em{font-style:normal;color:var(--red-text)}
+header p{color:var(--muted);font-size:1.1rem;margin:0 auto;max-width:600px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.tools input{flex:1;min-width:200px;max-width:360px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:30px;padding:10px 18px;font:inherit}
+.btn{background:var(--red);color:var(--on-red);border:0;border-radius:30px;padding:10px 22px;font-weight:700}
+.btn.ghost{background:none;border:1px solid var(--red);color:var(--red-text)}
+main{max-width:1080px;margin:0 auto;padding:0 20px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--red)}
+.card svg{width:72px;height:72px;color:var(--red-text)}
+.card h2{font-family:"Space Grotesk",Arial,sans-serif;margin:0;font-size:1.35rem}
+.card small{color:var(--muted)}
+.card .n{position:absolute;top:14px;right:16px;color:var(--muted);font-weight:700;font-size:.85rem}
+.card.seen::after{content:"✓ visto";position:absolute;bottom:14px;right:16px;color:var(--red-text);font-size:.8rem;font-weight:700}
+dialog{border:1px solid var(--red);border-radius:22px;background:var(--bg);color:var(--text);max-width:560px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.dl{padding:28px;display:flex;flex-direction:column;gap:14px}
+.dl svg{width:96px;height:96px;color:var(--red-text)}
+.dl h2{font-family:"Space Grotesk",Arial,sans-serif;font-size:2rem;margin:0}
+.dl p{margin:0}
+.box{border-left:4px solid var(--red);padding:8px 14px;background:var(--surface);border-radius:0 12px 12px 0}
+.box b{color:var(--red-text);display:block;font-size:.8rem;letter-spacing:.1em}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+section.block{margin-top:56px}
+section.block h2{font-family:"Space Grotesk",Arial,sans-serif;font-size:2rem;margin:0 0 6px}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:left}
+.opt:hover{border-color:var(--red)}
+.opt.ok{background:#0a7a2f;color:#fff;border-color:#0a7a2f}
+.opt.bad{background:var(--red);color:#fff;border-color:var(--red)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.rule{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.rule b{color:var(--red-text)}
+footer{text-align:center;color:var(--muted);padding:8px 20px 40px;font-size:.9rem}
+</style></head><body>
+<div class="top"><b>CIBER<span>RIESGOS</span></b><div class="bar" title="Progreso"><i id="prog"></i></div><span id="pt" style="font-size:.85rem;color:var(--muted)">0/10</span><button class="theme" id="th">Claro / oscuro</button></div>
+<header><span class="tag">ACTIVIDAD · RIESGOS Y PELIGROS INFORMÁTICOS</span><h1>Internet es útil. <em>También es riesgoso.</em></h1><p>Explora 10 conceptos tocando cada tarjeta, luego pon a prueba lo aprendido en el mini juego.</p>
+<div class="tools"><input id="q" type="search" placeholder="Buscar un término…" aria-label="Buscar"><button class="btn" id="rnd">Término al azar</button><a href="#quiz"><button class="btn ghost">Ir al quiz</button></a></div></header>
+<main><div class="grid" id="grid"></div>
+<section class="block" id="quiz"><h2>Mini quiz</h2><p style="color:var(--muted);margin:0 0 14px">Elige el término que corresponde a cada definición.</p><div class="quiz" id="qz"></div></section>
+<section class="block"><h2>Netiqueta: reglas de oro</h2><div class="rules"><div class="rule"><b>Respeto</b><br>Trata a los demás como en persona.</div><div class="rule"><b>Piensa antes de publicar</b><br>Lo que subes puede quedarse para siempre.</div><div class="rule"><b>Privacidad</b><br>Protege tus datos y los de otros.</div><div class="rule"><b>Consentimiento</b><br>No compartas fotos ni datos ajenos.</div><div class="rule"><b>Reporta</b><br>Pide ayuda a un adulto ante cualquier abuso.</div></div></section></main>
+<dialog id="dg"></dialog>
+<footer>Si algo te incomoda en línea, cuéntaselo a un adulto de confianza. Borrador elaborado con ayuda de IA (Claude).</footer>
+<script>
+var S='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var D=[
+{t:"Doxing",i:S+'<rect x="6" y="14" width="36" height="26" rx="4"/><circle cx="18" cy="25" r="4"/><path d="M12 35c1-4 11-4 12 0M28 24h8M28 30h8"/><circle cx="44" cy="42" r="9"/><path d="M51 49l8 8"/></svg>',d:"Publicar en internet datos personales de alguien (dirección, teléfono, fotos, colegio) sin su permiso para acosarlo o exponerlo.",p:"Ajusta la privacidad de tus perfiles, no compartas datos sensibles y usa alias.",a:"Alguien te amenaza con publicar tus datos o ya lo hizo."},
+{t:"Sexting",i:S+'<rect x="18" y="4" width="28" height="56" rx="5"/><path d="M28 54h8"/><path d="M24 14h16v14H34l-4 4v-4h-6z"/></svg>',d:"Enviar mensajes, fotos o videos de contenido sexual por medios digitales. Pueden difundirse sin consentimiento y usarse para chantaje.",p:"No los envíes ni los reenvíes. Si te presionan, guarda evidencia y pide ayuda a un adulto de confianza.",a:"Te piden fotos íntimas o te amenazan con difundirlas."},
+{t:"Grooming",i:S+'<circle cx="24" cy="20" r="8"/><path d="M8 54c0-12 8-18 16-18s16 6 16 18"/><path d="M40 8h18v14H50l-5 5v-5h-5z"/><path d="M47 13h4M47 17h4"/></svg>',d:"Un adulto se hace pasar por amigo o de la misma edad para ganarse la confianza de un menor y abusar de él o explotarlo.",p:"No aceptes a desconocidos, no compartas fotos y cuéntale a un adulto de confianza. Guarda pruebas y denuncia.",a:"Un “amigo” nuevo pide secretos, fotos o que no se lo cuentes a nadie."},
+{t:"Ghosting",i:S+'<path d="M12 56V28c0-12 8-20 20-20s20 8 20 20v28l-7-6-6 6-7-6-6 6-7-6z"/><circle cx="25" cy="29" r="3"/><circle cx="39" cy="29" r="3"/></svg>',d:"Cortar de golpe toda comunicación con alguien, sin explicación y ignorando sus mensajes. Puede causar angustia y sensación de rechazo.",p:"Comunica con respeto que quieres terminar el contacto. Si te pasa, no es tu culpa: habla con alguien.",a:"Alguien deja de responder de un día para otro sin motivo."},
+{t:"Family fraud",i:S+'<path d="M6 30L32 8l26 22M12 26v28h40V26"/><path d="M36 36c-1-3-9-3-9 1s9 3 9 7-8 5-10 1M31 32v18"/></svg>',d:"Estafa en la que alguien suplanta a un familiar (mensaje, llamada o voz clonada) para pedir dinero de forma urgente.",p:"Llama al familiar a su número de siempre, acuerden una palabra clave y no transfieras con prisa.",a:"“Soy yo, cambié de número, necesito dinero ya”."},
+{t:"Ransomware",i:S+'<rect x="12" y="28" width="40" height="28" rx="5"/><path d="M20 28v-8a12 12 0 0124 0v8"/><circle cx="32" cy="42" r="4"/><path d="M32 46v5"/></svg>',d:"Software malicioso que cifra tus archivos y exige un pago (rescate) para devolverte el acceso.",p:"Haz copias de seguridad, actualiza tus equipos, no abras adjuntos dudosos y no pagues el rescate.",a:"Tus archivos no abren y aparece un mensaje que exige dinero."},
+{t:"QRLJacking",i:S+'<rect x="6" y="6" width="18" height="18"/><rect x="40" y="6" width="18" height="18"/><rect x="6" y="40" width="18" height="18"/><path d="M12 12h6v6h-6zM46 12h6v6h-6zM12 46h6v6h-6zM34 34h8v8M50 34v8M34 52h8M50 52v6h-8"/></svg>',d:"Ataque que engaña para que escanees un código QR de inicio de sesión (como WhatsApp Web) y así secuestran tu sesión.",p:"Escanea solo QR de sitios oficiales, revisa tus sesiones activas y ciérralas si no las reconoces.",a:"Te piden escanear un QR para “verificar” o “ganar” algo."},
+{t:"Skimming",i:S+'<rect x="4" y="16" width="56" height="34" rx="5"/><path d="M4 26h56M12 40h14M44 40h8"/><path d="M26 6l6 4 6-4" /></svg>',d:"Copia ilegal de los datos de tu tarjeta con dispositivos ocultos en cajeros o datáfonos.",p:"Revisa el cajero, tapa el teclado al poner el PIN, activa alertas del banco y prefiere el chip.",a:"Piezas sueltas o raras en la ranura del cajero."},
+{t:"Phishing",i:S+'<rect x="6" y="16" width="38" height="28" rx="4"/><path d="M6 20l19 14 19-14"/><path d="M52 24v22a8 8 0 11-8-6"/><path d="M44 40l-3 4h6"/></svg>',d:"Correos, SMS o páginas falsas que imitan a empresas o instituciones para robarte claves y datos personales.",p:"Verifica remitente y enlace, no des clic en mensajes urgentes y activa la verificación en dos pasos.",a:"Mensajes con urgencia, errores de ortografía y enlaces extraños."},
+{t:"Ciberacoso",i:S+'<path d="M6 8h30v20H20l-8 8v-8H6z"/><path d="M21 14v6M21 23v1"/><path d="M28 36h30v18h-6v8l-8-8H28z"/><path d="M36 44h14"/></svg>',d:"(Palabra propuesta) Uso de redes y mensajería para humillar, amenazar o excluir repetidamente a una persona.",p:"Bloquea, guarda capturas, reporta en la plataforma y habla con un adulto. Aplica la netiqueta: respeta siempre.",a:"Burlas, amenazas o exclusión repetidas por chats y redes."}
+];
+var seen={},cur=0,$=function(x){return document.getElementById(x)};
+function prog(){var n=Object.keys(seen).length;$("prog").style.width=n*10+"%";$("pt").textContent=n+"/10"}
+function grid(f){var h="";D.forEach(function(x,k){if(f&&x.t.toLowerCase().indexOf(f)<0)return;h+='<button class="card'+(seen[k]?" seen":"")+'" onclick="op('+k+')"><span class="n">'+String(k+1).padStart(2,"0")+"</span>"+x.i+"<h2>"+x.t+"</h2><small>Toca para ver más</small></button>"});$("grid").innerHTML=h||'<p style="color:var(--muted)">Sin resultados.</p>'}
+function op(k){cur=k;seen[k]=1;var x=D[k];$("dg").innerHTML='<div class="dl">'+x.i+"<h2>"+x.t+"</h2><p>"+x.d+'</p><div class="box"><b>SEÑAL DE ALERTA</b>'+x.a+'</div><div class="box"><b>CÓMO PROTEGERTE</b>'+x.p+'</div><div class="nav"><button class="btn ghost" onclick="op((cur+9)%10)">← Anterior</button><button class="btn" onclick="cl()">Cerrar</button><button class="btn ghost" onclick="op((cur+1)%10)">Siguiente →</button></div></div>';if(!$("dg").open)$("dg").showModal();prog();grid($("q").value.toLowerCase())}
+function cl(){$("dg").close()}
+$("dg").addEventListener("click",function(e){if(e.target===this)cl()});
+$("q").oninput=function(){grid(this.value.toLowerCase())};
+$("rnd").onclick=function(){op(Math.floor(Math.random()*10))};
+$("th").onclick=function(){var r=document.documentElement,l=getComputedStyle(r).getPropertyValue("--bg").trim()==="#FFFFFF";r.setAttribute("data-theme",l?"dark":"light")};
+var qi=0,sc=0,order=[];
+function sh(a){return a.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
+function qs(){order=sh(D.map(function(_,k){return k})).slice(0,5);qi=0;sc=0;qn()}
+function qn(){if(qi>=5){$("qz").innerHTML="<h3>Resultado: "+sc+" de 5</h3><p>"+(sc>=4?"¡Excelente! Ya sabes cuidarte en la red.":"Repasa las tarjetas e inténtalo otra vez.")+'</p><button class="btn" onclick="qs()">Jugar de nuevo</button>';return}
+var k=order[qi],o=sh([k].concat(sh(D.map(function(_,j){return j}).filter(function(j){return j!=k})).slice(0,2)));
+$("qz").innerHTML="<b>Pregunta "+(qi+1)+" de 5</b><p>"+D[k].d.replace("(Palabra propuesta) ","")+'</p><div class="opts">'+o.map(function(j){return'<button class="opt" onclick="an(this,'+j+","+k+')">'+D[j].t+"</button>"}).join("")+'</div><div id="fb"></div>'}
+function an(b,j,k){var bs=document.querySelectorAll(".opt");bs.forEach(function(x){x.disabled=true});if(j==k){sc++;b.classList.add("ok")}else{b.classList.add("bad");bs.forEach(function(x){if(x.textContent==D[k].t)x.classList.add("ok")})}
+$("fb").innerHTML='<p>'+D[k].p+'</p><button class="btn" onclick="qi++;qn()">Continuar</button>'}
+grid("");prog();qs();
+</script>
+</body></html>
